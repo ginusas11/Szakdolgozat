@@ -1,0 +1,69 @@
+erDiagram
+schedule_templates {
+TEXT id PK "UUID"
+TEXT name "Sablon neve (pl. Hétköznapi, Hétvégi)"
+INTEGER is_active "0 vagy 1"
+INTEGER created_at "Unix timestamp"
+INTEGER updated_at "Unix timestamp"
+TEXT sync_status "synced | pending_upload | pending_delete"
+}
+
+template_items {
+    TEXT id PK "UUID"
+    TEXT template_id FK "-> schedule_templates.id"
+    TEXT title "Tevékenység megnevezése"
+    INTEGER sort_order "Sorrend"
+    INTEGER start_minutes "0..1439 (éjféltől percben)"
+    INTEGER notify_before_minutes "Értesítés X perccel előtte"
+    TEXT card_type "preset | custom_photo | fallback"
+    TEXT card_ref "Asset kulcs vagy helyi fájlnév"
+    TEXT cloud_image_url "Felhős kép URL (nullable)"
+    TEXT audio_ref "Hangfájl hivatkozás (nullable)"
+    INTEGER updated_at "Unix timestamp"
+    TEXT sync_status "synced | pending_upload | pending_delete"
+}
+
+daily_schedules {
+    TEXT id PK "UUID"
+    TEXT schedule_date UK "YYYY-MM-DD"
+    TEXT source_template_id FK "-> schedule_templates.id (nullable)"
+    INTEGER reward_point_awarded "0 vagy 1"
+    INTEGER created_at "Unix timestamp"
+    INTEGER updated_at "Unix timestamp"
+    TEXT sync_status "synced | pending_upload | pending_delete"
+}
+
+daily_schedule_items {
+    TEXT id PK "UUID"
+    TEXT daily_schedule_id FK "-> daily_schedules.id"
+    TEXT template_item_id FK "-> template_items.id (nullable)"
+    TEXT title "Tevékenység megnevezése"
+    INTEGER sort_order "Napi sorrend"
+    INTEGER planned_start_minutes "Tervezett kezdés (0..1439)"
+    INTEGER effective_start_minutes "Csúsztatott kezdés (0..1439)"
+    INTEGER notify_before_minutes "Értesítés X perccel előtte"
+    TEXT card_type "preset | custom_photo | fallback"
+    TEXT card_ref "Asset kulcs vagy helyi fájlnév"
+    TEXT cloud_image_url "Felhős kép URL (nullable)"
+    TEXT audio_ref "Hangfájl hivatkozás (nullable)"
+    TEXT status "pending | completed | skipped | expired"
+    INTEGER notification_id "Lokális értesítés azonosító"
+    INTEGER completed_at "Teljesítés ideje (nullable)"
+    INTEGER updated_at "Unix timestamp"
+    TEXT sync_status "synced | pending_upload | pending_delete"
+}
+
+reward_ledger {
+    TEXT id PK "UUID"
+    TEXT schedule_date UK "YYYY-MM-DD (napi teljesítéshez)"
+    INTEGER points "Jutalompontok száma"
+    TEXT reason "Jóváírás oka"
+    INTEGER awarded_at "Unix timestamp"
+    TEXT sync_status "synced | pending_upload | pending_delete"
+}
+
+schedule_templates ||--o{ template_items : "tartalmaz (ON DELETE CASCADE)"
+schedule_templates |o--o{ daily_schedules : "sablonja (ON DELETE SET NULL)"
+daily_schedules ||--o{ daily_schedule_items : "elemei (ON DELETE CASCADE)"
+template_items |o--o{ daily_schedule_items : "forrása (ON DELETE SET NULL)"
+daily_schedules ||--o| reward_ledger : "jutalompont (schedule_date)"

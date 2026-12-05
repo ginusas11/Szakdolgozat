@@ -1,0 +1,51 @@
+\chapter{Alkalmazott technológiák}
+
+\section{A technológiai stack kiválasztásának szempontjai}
+
+A fejlesztés megkezdése előtt egy olyan technológiai környezet kiválasztása volt a cél, amely képes kiszolgálni egy interaktív, vizuálisan gazdag, kifejezetten tabletekre és okostelefonokra optimalizált oktató- és fejlesztőalkalmazás igényeit. A kutatás és a keretrendszerek összehasonlítása során az alábbi fő szempontrendszert határoztam meg:
+
+\begin{itemize}
+    \item \textbf{Platformfüggetlenség (Cross-platform támogatás):} Az alkalmazásnak egyaránt futnia kell Android és iOS operációs rendszereken, biztosítva a széles körű elérhetőséget a különböző eszközökkel rendelkező családok és intézmények számára.
+    \item \textbf{Költség- és időhatékony fejlesztés:} Egységes kódbázis (single codebase) alkalmazása, amely minimalizálja a platformspecifikus duplikációkat, ezáltal jelentősen lerövidíti a fejlesztési és karbantartási ciklust.
+    \item \textbf{Magas szintű UI/UX testreszabhatóság és teljesítmény:} Mivel a célcsoport számára a vizuális visszajelzések, az akadálymentes kezelőfelület és a minijátékok gördülékeny animációi kritikus fontosságúak, elengedhetetlen volt a reszponzív, egyedi grafikai elemeket támogató front-end architektúra.
+    \item \textbf{Adatkezelés és perzisztencia:} Megbízható lokális (offline is működő) és felhőalapú (külső) adatbázis-integráció támogatása a felhasználói profilok, a haladási statisztikák és a szülői beállítások biztonságos tárolásához.
+    \item \textbf{Fejlesztői ökoszisztéma és dokumentáció:} Gyorsan elsajátítható programozási nyelv, kiterjedt külső csomagkészlet (package ecosystem), aktív fejlesztői közösség és naprakész hivatalos dokumentáció.
+\end{itemize}
+
+\section{Flutter és Dart}
+
+A meghatározott kritériumok mentén a választás a Google által fejlesztett, nyílt forráskódú \textbf{Flutter} keretrendszerre és a hozzá tartozó \textbf{Dart} programozási nyelvre esett. A Flutter kifejezetten natív teljesítményű, többplatformos alkalmazások készítésére lett tervezve egyetlen kódbázisból.
+
+\subsection{Piaci elterjedtség és ipari referenciák}
+
+A technológia érettségét és megbízhatóságát számos nagyvállalati és iparági referencia igazolja. A Google saját ökoszisztémáján belül is széles körben alkalmazza (például a \textit{Google Pay} és a \textit{Google Classroom} esetében), de olyan globális szolgáltatók is erre építették mobilalkalmazásaikat, mint a \textit{Wolt}. Emellett a beágyazott rendszerek és az autóipar területén is megjelent, például a \textit{Toyota} infotainment rendszereinek felhasználói felületeiben. A keretrendszer grafikus teljesítményét és rugalmasságát bizonyítja, hogy interaktív játékok fejlesztésére, illetve meglévő játékokba történő integrálásra is alkalmas -- erre kiemelkedő példa a \textit{PUBG Mobile}, amelyben bizonyos közösségi és felületi modulokat Flutter alapokon valósítottak meg.
+
+\subsection{Architektúra és a választási szempontok teljesülése}
+
+A Flutter technológiai felépítése közvetlen választ ad a tervezési fázisban felállított követelményekre:
+
+\begin{itemize}
+    \item \textbf{Saját renderelőmotor (Skia / Impeller):} Sok más cross-platform keretrendszerrel (például React Native) ellentétben a Flutter nem az adott operációs rendszer natív UI-komponenseit burkolja be, hanem saját grafikus motorján keresztül közvetlenül a képernyőre rajzolja ki a felületet. Ennek köszönhetően az alkalmazás megjelenése és működése pixelpontosan megegyezik Android és iOS rendszereken, valamint kiemelkedő képkockasebességet (60--120 FPS) biztosít a minijátékok és animációk futtatása során.
+    \item \textbf{Widget-alapú felépítés:} A felhasználói felület minden eleme (elrendezések, gombok, szövegek, animációk) úgynevezett \textit{widgetekből} épül fel, amelyek fa-struktúrába rendeződnek. Ez a deklaratív megközelítés rendkívül rugalmassá teszi a gyermekbarát és a szülői profilfelületek elkülönített, mégis egységes kialakítását.
+    \item \textbf{Gyors fejlesztési ciklus (Hot Reload):} A Dart nyelv támogatja a \textit{Just-In-Time (JIT)} fordítást a fejlesztés során, amely lehetővé teszi a \textbf{Stateful Hot Reload} funkció használatát. Ennek segítségével a forráskódban végrehajtott módosítások kevesebb mint egy másodperc alatt, az alkalmazás aktuális állapotának elvesztése nélkül jelennek meg az emulátoron vagy a tesztkészüléken. Éles környezetben pedig \textit{Ahead-Of-Time (AOT)} fordítással natív gépi kóddá fordul, garantálva a gyors indítást és a stabil futást.
+    \item \textbf{Könnyen elsajátítható nyelv és dokumentáció:} A Dart egy erősen típusos, objektumorientált programozási nyelv, amelynek szintaxisa nagyban hasonlít a C-alapú nyelvekre (például C\#, Java, JavaScript), így az elsajátítása gyors és intuitív. A hivatalos \texttt{flutter.dev} portál átfogó, lépésről lépésre felépített tananyagokat, interaktív példaprojekteket és részletes API-dokumentációt kínál, ami jelentősen megkönnyítette a fejlesztési környezet kialakítását és a keretrendszer alapvető építőelemeinek megismerését.
+\end{itemize}
+
+\section{Adattárolás és háttérrendszer (Back-end)}
+
+Az alkalmazás adatkezelési architektúrája két elkülönülő rétegre épül a folyamatos rendelkezésre állás és az adatok biztonságos szinkronizációja érdekében:
+
+\begin{itemize}
+    \item \textbf{Lokális adatbázis (SQLite):} Az alkalmazás offline működésének és az alacsony válaszidőnek a biztosítása érdekében beágyazott relációs adatbázis-kezelőként az \textbf{SQLite} került kiválasztásra, amely a Flutter környezetben a hivatalos \texttt{sqflite} csomagon keresztül érhető el. Az SQLite könnyűsúlyú, szerver nélküli felépítése és tranzakciókezelése (ACID-megfelelőség) ideális a strukturált adatok -- például a napi rutinok lépéseinek, a helyi felhasználói beállításoknak és a minijátékok offline eredményeinek -- gyors, megbízható helyi tárolásához internetkapcsolat hiányában is.
+     \item \textbf{Felhőalapú back-end és szinkronizáció (Supabase):} A több eszköz közötti adatszinkronizációhoz, valamint a szülői és a hozzájuk rendelt gyermekfiókok hierarchikus kezeléséhez a nyílt forráskódú \textbf{Supabase} Backend-as-a-Service (BaaS) platform integrálására kerül sor. A rendszer \textbf{PostgreSQL} relációs adatbázisra épül, amely szerkezetében teljes mértékben illeszkedik a lokális SQLite adatbázishoz, megkönnyítve a két réteg közötti adatmodell-egyeztetést és a fejlődési statisztikák szinkronizálását. A felhasználói hitelesítést a \textbf{Supabase Auth} biztosítja, amely lehetővé teszi a szülői főfiókok biztonságos azonosítását és a gyermekprofilok elkülönített jogosultságkezelését (Row Level Security -- RLS) a \texttt{supabase\_flutter} klienskönyvtáron keresztül.
+\end{itemize}
+
+\section{Fejlesztői környezet és segédeszközök (Tooling)}
+
+A hatékony munkavégzés és a minőségbiztosítás érdekében az alábbi fejlesztői eszközöket használtam:
+
+\begin{itemize}
+    \item \textbf{Integrált fejlesztői környezet (IDE):} A fejlesztés \textbf{Visual Studio Code} környezetben zajlott, a hivatalos \textit{Flutter} és \textit{Dart} bővítmények használatával, amelyek statikus kódelemzést, automatikus formázást és integrált hibakeresést (debugging) biztosítanak.
+    \item \textbf{Reszponzivitás tesztelése:} Mivel az alkalmazás elsődleges célplatformjai a tabletek és a különböző képernyőméretű okostelefonok, a felületek teszteléséhez a \texttt{device\_preview} csomagot alkalmaztam. Ez lehetővé tette, hogy egyetlen környezetből valós időben ellenőrizzem a komponensek elrendezését és olvashatóságát eltérő felbontásokon és képarányokon.
+    \item \textbf{UI/UX tervezés és verziókezelés:} A képernyőtervek és a vizuális arculat előkészítése \textbf{Canva} segítségével történt, míg a forráskód folyamatos mentését és verziókövetését \textbf{Git} és \textbf{GitHub} biztosította.
+\end{itemize}
