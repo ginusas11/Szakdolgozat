@@ -6,7 +6,7 @@ class AppRoutes {
   static const String parent = '/parent';
   static const String childSequence = '/parent/sequence';
   static const String settings = '/parent/settings';
-
+  static const String scheduleEditor = '/parent/schedule-editor';
   static const String learningApp = '/app';
   static const String seasonSelect = '/app/season';
   static const String indoorHome = '/app/indoor';

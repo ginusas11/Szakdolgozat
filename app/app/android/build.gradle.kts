@@ -1,7 +1,17 @@
+import com.android.build.api.dsl.LibraryExtension
+
 allprojects {
     repositories {
         google()
         mavenCentral()
+    }
+}
+
+subprojects {
+    afterEvaluate {
+        project.extensions.findByType<LibraryExtension>()?.apply {
+            compileSdk = 37
+        }
     }
 }
 

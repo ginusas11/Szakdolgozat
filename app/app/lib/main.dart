@@ -1,3 +1,4 @@
+import 'package:app/services/notification_sync_service.dart';
 import 'package:flutter/material.dart';
 import 'models/app_flow_state.dart';
 import 'routes/app_routes.dart';
@@ -8,6 +9,7 @@ import 'screens/onboarding_and_parent/welcome_transition_screen.dart';
 import 'screens/onboarding_and_parent/parent_screen.dart';
 import 'screens/onboarding_and_parent/child_sequence_screen.dart';
 import 'screens/onboarding_and_parent/settings_screen.dart';
+import 'screens/onboarding_and_parent/parent_schedule_editor_screen.dart';
 import 'screens/learning_app/app_main_screen.dart';
 import 'screens/learning_app/season_select_screen.dart';
 import 'screens/learning_app/indoor_home_screen.dart';
@@ -17,7 +19,9 @@ import 'screens/learning_app/rooms_screen.dart';
 import 'screens/learning_app/room_detail_screen.dart';
 import 'screens/learning_app/outdoor_places_screen.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await NotificationSyncService.instance.init();
   runApp(const AutiSkeletonApp());
 }
 
@@ -53,10 +57,11 @@ class _AutiSkeletonAppState extends State<AutiSkeletonApp> {
         AppRoutes.seasonSelect: (context) => SeasonSelectScreen(flowState: _flowState),
         AppRoutes.indoorHome: (context) => IndoorHomeScreen(flowState: _flowState),
         AppRoutes.games: (context) => const GamesScreen(),
-        AppRoutes.routine: (context) => const RoutineScreen(),
         AppRoutes.rooms: (context) => const RoomsScreen(),
         AppRoutes.roomDetail: (context) => const RoomDetailScreen(),
         AppRoutes.outdoorPlaces: (context) => const OutdoorPlacesScreen(),
+        AppRoutes.routine: (context) => const DailyScheduleScreen(),
+        AppRoutes.scheduleEditor: (context) => const ParentScheduleEditorScreen(),
       },
     );
   }
